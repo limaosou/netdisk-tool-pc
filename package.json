@@ -1,0 +1,52 @@
+{
+  "name": "limaosou-toolbox-desktop",
+  "version": "0.1.0",
+  "description": "狸猫工具箱 PC 客户端（夸克/百度网盘批量分享、转存、重命名、整理）",
+  "main": "main.js",
+  "author": "limaosou",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.limaosou.netdisk-toolbox",
+    "productName": "LimaosouToolbox",
+    "directories": {
+      "output": "dist",
+      "buildResources": "."
+    },
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "bin/hash-tool.exe",
+      "icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "狸猫工具箱",
+      "artifactName": "LimaosouToolbox-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "LimaosouToolbox-Portable-${version}.exe"
+    }
+  }
+}
