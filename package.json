@@ -29,6 +29,12 @@
       "icon.png",
       "package.json"
     ],
+    "extraFiles": [
+      {
+        "from": "Uninstall-Helper.ps1",
+        "to": "Uninstall-Helper.ps1"
+      }
+    ],
     "win": {
       "icon": "icon.png",
       "signAndEditExecutable": false,
@@ -42,6 +48,9 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "menuCategory": "狸猫工具箱",
+      "include": "build/installer.nsh",
       "shortcutName": "狸猫工具箱",
       "artifactName": "LimaosouToolbox-Setup-${version}.exe"
     },
